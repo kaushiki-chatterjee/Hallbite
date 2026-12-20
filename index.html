@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HallBite - Mess Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🍽️ HallBite</h1>
+    <nav>
+      <button class="tab-btn active" data-tab="home">Home</button>
+      <button class="tab-btn" data-tab="menu">Mess Menu</button>
+      <button class="tab-btn" data-tab="ratings">Food-O-Meter</button>
+      <button class="tab-btn" data-tab="community">Community & Feedback</button>
+      <button class="tab-btn admin-btn" data-tab="admin">Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="tab-content active">
+      <h2>Welcome to HallBite!</h2>
+      <div class="card">
+        <h3>🌟 Today's Special</h3>
+        <div id="today-special"></div>
+      </div>
+      <div class="card">
+        <h3>🏆 Top Rated Dish</h3>
+        <div id="top-rated"></div>
+      </div>
+    </section>
+
+    <section id="menu" class="tab-content">
+      <h2>Weekly Mess Menu</h2>
+      <div class="controls">
+        <select id="day-filter">
+          <option value="All">All Days</option>
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+          <option value="Saturday">Saturday</option>
+          <option value="Sunday">Sunday</option>
+        </select>
+        <select id="meal-filter" aria-label="Filter by meal">
+          <option value="All">All Meals</option>
+          <option value="Breakfast">Breakfast</option>
+         <option value="Lunch">Lunch</option>
+         <option value="Snacks">Snacks</option>
+          <option value="Dinner">Dinner</option>
+       </select>
+        <input type="text" id="menu-search" placeholder="Search dish...">
+      </div>
+      <div id="menu-list" class="grid"></div>
+    </section>
+
+    <section id="ratings" class="tab-content">
+      <h2>Food-O-Meter</h2>
+      <p>Rate any dish from 1 to 5 stars:</p>
+      <div id="ratings-list" class="grid"></div>
+    </section>
+
+    <section id="community" class="tab-content">
+      <h2>Community & Feedback</h2>
+
+      <div class="card">
+        <h3>📊 The Great Mess Poll</h3>
+        <div id="poll-container"></div>
+      </div>
+
+      <div class="card">
+        <h3>💬 Anonymous Feedback Corner</h3>
+        <form id="feedback-form">
+          <select id="fb-category" required>
+            <option value="Taste">Taste</option>
+            <option value="Hygiene">Hygiene</option>
+            <option value="Quantity">Quantity</option>
+            <option value="Suggestion">Suggestion</option>
+          </select>
+          <textarea id="fb-text" placeholder="Write your feedback..." required></textarea>
+          <button type="submit">Submit Feedback</button>
+        </form>
+        <div id="feedback-board"></div>
+      </div>
+    </section>
+
+    <section id="admin" class="tab-content">
+      <div id="admin-login-box" class="card">
+        <h2>Admin Login</h2>
+        <form id="admin-login-form">
+          <input type="text" id="admin-user" placeholder="Username (admin)" required>
+          <input type="password" id="admin-pass" placeholder="Password (1234)" required>
+          <button type="submit">Login</button>
+        </form>
+        <p class="hint">Demo credentials: <strong>admin</strong> / <strong>1234</strong></p>
+      </div>
+
+      <div id="admin-dashboard" style="display: none;">
+        <div class="admin-header">
+          <h2>Mess Admin Dashboard</h2>
+          <button id="admin-logout">Logout</button>
+        </div>
+
+        <div class="stats-grid" id="admin-stats"></div>
+
+        <div class="card">
+          <h3>Add New Dish</h3>
+          <form id="add-dish-form">
+            <input type="text" id="dish-name" placeholder="Dish Name" required>
+            <select id="dish-day">
+              <option>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+            </select>
+            <select id="dish-meal">
+              <option>Breakfast</option>
+              <option>Lunch</option>
+              <option>Snacks</option>
+              <option>Dinner</option>
+            </select>
+            <select id="dish-category">
+              <option>Veg</option>
+              <option>Non-Veg</option>
+              <option>Special</option>
+              <option>Dessert</option>
+            </select>
+            <label><input type="checkbox" id="dish-special"> Mark as Today's Special</label>
+            <button type="submit">Add Dish</button>
+          </form>
+          <div id="admin-menu-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Manage Feedback</h3>
+          <div id="admin-feedback-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
